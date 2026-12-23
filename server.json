@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.ipages/ipages",
+  "title": "ipages",
+  "description": "Publish static sites, keep them private by default, and share them with people and groups.",
+  "version": "0.1.0",
+  "websiteUrl": "https://ipages.ai",
+  "repository": { "url": "https://github.com/ipages/ai-plugins", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://api.ipages.ai/mcp" }
+  ]
+}

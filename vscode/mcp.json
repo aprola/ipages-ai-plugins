@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "ipages": { "type": "http", "url": "https://api.ipages.ai/mcp" }
+  }
+}
