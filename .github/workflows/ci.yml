@@ -16,6 +16,23 @@ jobs:
         run: |
           npx --yes ajv-cli@5 validate --strict=false -s schemas/claude-code-plugin-manifest.json -d .claude-plugin/plugin.json
           npx --yes ajv-cli@5 validate --strict=false -s schemas/claude-code-marketplace.json -d .claude-plugin/marketplace.json
+      - name: ChatGPT plugin matches the Agent Plugins schemas
+        run: |
+          B=https://agent-plugins.org/schemas/1.0.0
+          curl -fsSL $B/plugin.schema.json -o "$RUNNER_TEMP/plugin.schema.json"
+          curl -fsSL $B/mcp.schema.json -o "$RUNNER_TEMP/mcp.schema.json"
+          npx --yes ajv-cli@5 validate --spec=draft2020 --strict=false -s "$RUNNER_TEMP/plugin.schema.json" -d chatgpt-plugin/plugin.json
+          # The published mcp schema rejects per-server "extensions", which OpenAI's docs require for auth; validate the base shape without it, then check auth by hand.
+          jq 'del(.mcpServers[].extensions)' chatgpt-plugin/mcp.json > "$RUNNER_TEMP/mcp.base.json"
+          npx --yes ajv-cli@5 validate --spec=draft2020 --strict=false -s "$RUNNER_TEMP/mcp.schema.json" -d "$RUNNER_TEMP/mcp.base.json"
+          jq -e '.mcpServers | length == 1 and all(.[]; .url | startswith("https://")) and all(.[]; .extensions["com.openai"].auth | .type == "oauth" and (.authorizationUrl, .tokenUrl, .registrationUrl | startswith("https://")) and .client.mode == "dcr")' chatgpt-plugin/mcp.json
+      - name: Build both zips
+        run: |
+          scripts/build-plugins.sh
+          unzip -p dist/ipages-chatgpt-plugin.zip plugin.json | jq -e '.name' >/dev/null
+          for f in $(unzip -p dist/ipages-chatgpt-plugin.zip plugin.json | jq -r '.extensions["com.openai"].interface | .composerIcon, .logo'); do unzip -l dist/ipages-chatgpt-plugin.zip "${f#./}" | grep -q "${f#./}" || { echo "missing $f"; exit 1; }; done
+          unzip -l dist/ipages-chatgpt-plugin.zip skills/ipages/SKILL.md mcp.json | grep -c . >/dev/null
+          unzip -l dist/ipages-claude-plugin.zip .claude-plugin/plugin.json >/dev/null
       - name: server.json (MCP Registry validator)
         run: |
           V=v1.8.42
@@ -23,8 +40,8 @@ jobs:
           ./mcp-publisher validate
       - name: Versions agree
         run: |
-          a=$(jq -r .version server.json); b=$(jq -r .version .claude-plugin/plugin.json); c=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
-          [ "$a" = "$b" ] && [ "$a" = "$c" ] || { echo "versions differ: server.json $a, plugin.json $b, marketplace.json $c"; exit 1; }
+          a=$(jq -r .version server.json); b=$(jq -r .version .claude-plugin/plugin.json); c=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json); d=$(jq -r .version chatgpt-plugin/plugin.json)
+          [ "$a" = "$b" ] && [ "$a" = "$c" ] && [ "$a" = "$d" ] || { echo "versions differ: server.json $a, plugin.json $b, marketplace.json $c, chatgpt-plugin $d"; exit 1; }
       - uses: DavidAnson/markdownlint-cli2-action@v19
         with:
           globs: "**/*.md"

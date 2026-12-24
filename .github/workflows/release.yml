@@ -6,6 +6,23 @@ on:
 permissions:
   contents: read
 jobs:
+  assets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # attach zips to the GitHub Release; no environment, no approval
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches server.json
+        run: |
+          v=$(jq -r .version server.json)
+          [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "tag ${GITHUB_REF_NAME} is not v$v"; exit 1; }
+      - run: scripts/build-plugins.sh
+      - name: Create the release if needed and upload the zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/ipages-chatgpt-plugin.zip dist/ipages-claude-plugin.zip --clobber
   publish:
     runs-on: ubuntu-latest
     environment: release   # required reviewer; holds PRIVATE_KEY_HEX

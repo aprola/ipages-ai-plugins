@@ -1,5 +1,15 @@
 # ipages for ChatGPT
 
+## Install the plugin (zip)
+
+1. Download [ipages-chatgpt-plugin.zip](https://github.com/aprola/ipages-ai-plugins/releases/latest/download/ipages-chatgpt-plugin.zip).
+2. In ChatGPT open Plugins, press **Add**, then **New Plugin**, and drop the zip into the box.
+3. Sign in to ipages when asked and allow access. The plugin bundles the ipages MCP server and the `ipages` skill.
+
+Or skip the zip: Plugins, **Add**, **Add custom MCP server**, URL `https://api.ipages.ai/mcp`, authentication OAuth (see below).
+
+The zip is built from [../chatgpt-plugin/](../chatgpt-plugin/) by `scripts/build-plugins.sh`.
+
 ## Add it as a connector (developer mode)
 
 1. In ChatGPT open Settings, Apps and connectors, Advanced, and turn on **Developer mode**.

@@ -1,7 +1,7 @@
 {
   "name": "ipages",
   "description": "Publish static sites to ipages, share them with people and groups, and keep them private by default.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "ipages", "url": "https://ipages.ai" },
   "homepage": "https://ipages.ai",
   "repository": "https://github.com/aprola/ipages-ai-plugins",

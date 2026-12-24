@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ipages": {
+      "type": "streamable-http",
+      "url": "https://api.ipages.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://ipages.ai/auth/realms/ipages/protocol/openid-connect/auth",
+            "tokenUrl": "https://ipages.ai/auth/realms/ipages/protocol/openid-connect/token",
+            "registrationUrl": "https://ipages.ai/auth/realms/ipages/clients-registrations/openid-connect",
+            "client": { "mode": "dcr" },
+            "defaultScopes": ["openid", "profile", "email", "offline_access"]
+          }
+        }
+      }
+    }
+  }
+}

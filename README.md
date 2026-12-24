@@ -10,14 +10,14 @@ Hosted MCP server: `https://api.ipages.ai/mcp` (OAuth sign-in to ipages). The ip
 | Claude (claude.ai) | Settings, Connectors, Add custom connector, URL above |
 | Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ipages&config=eyJ1cmwiOiJodHRwczovL2FwaS5pcGFnZXMuYWkvbWNwIn0%3D) (one click), or [cursor/](cursor/) |
 | VS Code | [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22ipages%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ipages.ai%2Fmcp%22%7D) (one click), or [vscode/](vscode/) |
-| ChatGPT | [chatgpt/](chatgpt/) |
+| ChatGPT | [Download the plugin zip](https://github.com/aprola/ipages-ai-plugins/releases/latest/download/ipages-chatgpt-plugin.zip). In ChatGPT: Plugins, Add, drop the zip. Or Add custom MCP server and use the URL above. Details: [chatgpt/](chatgpt/) |
 | MCP Registry | `server.json`, name `ai.ipages/ipages` |
 
 Directory submission copy and checklists: [listing/listing.md](listing/listing.md). Logos: [assets/](assets/).
 
 ## Layout
 
-`.claude-plugin/` (plugin.json, marketplace.json), `.mcp.json`, `skills/ipages/SKILL.md`, `commands/`, `server.json`, `cursor/`, `vscode/`, `chatgpt/`, `listing/` (copy, `tools.json`, `submissions/`), `assets/`, `.github/` (CI).
+`.claude-plugin/` (plugin.json, marketplace.json), `.mcp.json`, `skills/ipages/SKILL.md`, `commands/`, `server.json`, `cursor/`, `vscode/`, `chatgpt/`, `chatgpt-plugin/` (source of the ChatGPT zip), `scripts/build-plugins.sh` (builds `dist/` zips), `listing/` (copy, `tools.json`, `submissions/`), `assets/`, `.github/` (CI).
 
 ## Publishing to the MCP Registry (maintainers)
 
