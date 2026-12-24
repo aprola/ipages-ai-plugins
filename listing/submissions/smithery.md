@@ -23,7 +23,7 @@ The owner creates a reviewer account (`reviewer@ipages.ai` or similar) with a si
 
 ## Steps
 
-1. Open https://smithery.ai/new, sign in with GitHub, choose to add a server by URL or from the repo https://github.com/aprola/ipages-ai-plugins.
+1. Open https://smithery.ai, sign in with GitHub, choose to add a server by URL or from the repo https://github.com/aprola/ipages-ai-plugins.
 2. Enter the server URL, name, description and logo above.
 3. If it asks for a config schema, none is needed: the server takes no parameters (sign-in is OAuth).
 4. Publish, then check the listing page shows the tools or an auth-required note.
