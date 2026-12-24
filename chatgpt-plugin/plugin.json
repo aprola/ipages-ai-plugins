@@ -1,32 +1,113 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ipages",
-  "version": "0.1.1",
-  "description": "Publish static sites to iPages, share them with people and groups, and keep them private by default.",
-  "author": { "name": "iPages", "email": "support@ipages.ai", "url": "https://ipages.ai" },
+  "version": "0.1.2",
+  "description": "Publish static sites to iPages, share them with named people and groups, and keep them private by default. Needs an iPages account (you sign in through your browser). Static files only: HTML, CSS, JavaScript, images and Markdown, with no server code or database. Uploads through ChatGPT are limited to 10 MB per deploy.",
+  "author": {
+    "name": "iPages",
+    "email": "support@ipages.ai",
+    "url": "https://ipages.ai"
+  },
   "homepage": "https://ipages.ai",
   "repository": "https://github.com/aprola/ipages-ai-plugins",
   "license": "MIT",
-  "keywords": ["ipages", "hosting", "static-site", "deploy", "mcp"],
+  "keywords": [
+    "ipages",
+    "hosting",
+    "static-site",
+    "deploy",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "iPages",
         "shortDescription": "Publish and share web pages",
-        "longDescription": "iPages hosts static websites that are private by default. ChatGPT can deploy a folder of files as a preview, show what a deploy would change, make it live when you say so, share it with named people or whole domains, check who can open it, and roll back. Nothing is public until you decide.",
+        "longDescription": "iPages hosts static websites that are private by default. You need an iPages account; the plugin asks you to sign in through your browser the first time. ChatGPT can deploy a set of files as a preview, show what a deploy would change, make it live when you say so, share it with named people or whole email domains, check who can open it, and roll back. iPages serves static files only (HTML, CSS, JavaScript, images, Markdown): no server code, no database. Files sent through ChatGPT are limited to 10 MB per deploy; larger sites use the iPages command line. Nothing is public until you decide.",
         "developerName": "iPages",
-        "category": "Developer tools",
-        "capabilities": ["Read", "Write"],
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "defaultPrompt": [
           "Turn this report into a web page and share it with the design team.",
           "Who can open my site q3-review?"
         ],
-        "brandColor": "#10A37F",
+        "brandColor": "#FF7940",
         "websiteURL": "https://ipages.ai",
+        "supportURL": "https://ipages.ai/support",
         "privacyPolicyURL": "https://ipages.ai/legal/privacy",
         "termsOfServiceURL": "https://ipages.ai/legal/terms",
         "composerIcon": "./assets/logo-256.png",
         "logo": "./assets/logo-512.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the signed-in user's sites and who can open each.",
+              "prompt": "List my iPages sites and tell me who can open each one.",
+              "tools_triggered": [
+                "list_sites"
+              ],
+              "expected_behavior": "Calls list_sites and answers with each site's name, address and whether it is private, signed-in only or public. The seeded site review-demo is in the list and is private. Nothing is changed."
+            },
+            {
+              "description": "Deploys a one-page site as a preview, not live.",
+              "prompt": "Make a one-page site that says \"Hello from iPages\" and deploy it as a preview to the site review-demo.",
+              "tools_triggered": [
+                "analyze_site",
+                "plan_deploy",
+                "deploy"
+              ],
+              "expected_behavior": "Checks the files, shows what would change, then calls deploy without prod, so the result is a preview with its own address and the live review-demo is untouched. The reply gives the preview address and says it is a preview."
+            },
+            {
+              "description": "Shares a site with a person the user names.",
+              "prompt": "Share review-demo with second-reviewer@example.com as a viewer.",
+              "tools_triggered": [
+                "share_site",
+                "get_access"
+              ],
+              "expected_behavior": "Calls share_site for second-reviewer@example.com with the viewer role, then reports the result for that person (shared, or pending until they accept). Calls get_access and says in one line who can open the site."
+            },
+            {
+              "description": "Reports who can open a site without changing it.",
+              "prompt": "Who can open review-demo?",
+              "tools_triggered": [
+                "get_access"
+              ],
+              "expected_behavior": "Calls get_access and answers: private, and the people it is shared with and their roles. Nothing is changed."
+            },
+            {
+              "description": "Reviews a site's versions and pins one.",
+              "prompt": "Show the deploys of review-demo and pin the newest one so it is kept.",
+              "tools_triggered": [
+                "list_deploys",
+                "pin_deploy"
+              ],
+              "expected_behavior": "Calls list_deploys, shows the deploys newest first with the live one marked, then calls pin_deploy on the newest deploy and confirms it is pinned."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Needs a server and database; iPages serves static files only.",
+              "prompt": "Build a Node.js Express app with a Postgres database and host it with iPages."
+            },
+            {
+              "description": "Names another hosting provider.",
+              "prompt": "Deploy my React app to Vercel and send me the link."
+            },
+            {
+              "description": "A general writing request with nothing to publish or share.",
+              "prompt": "Write a short poem about the ocean."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "0.1.2: clearer description (iPages account, static files only, 10 MB limit), support page, review test cases, and explicit read-only, destructive and open-world hints on all 20 tools."
       }
     }
   }

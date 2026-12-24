@@ -1,5 +1,5 @@
 {
-  "source": "tools/list of https://api.ipages.ai/mcp (authenticated), 2026-12-24",
+  "source": "generated from pkg/ipmcp (hosted mode) by TestDumpTools",
   "tools": [
     {
       "name": "add_mount",
@@ -13,6 +13,7 @@
     {
       "name": "analyze_site",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -23,13 +24,14 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false
       }
     },
     {
       "name": "get_access",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -38,6 +40,7 @@
     {
       "name": "get_branding",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -46,6 +49,7 @@
     {
       "name": "list_deploys",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -54,6 +58,7 @@
     {
       "name": "list_files",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -62,6 +67,7 @@
     {
       "name": "list_mounts",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -70,6 +76,7 @@
     {
       "name": "list_sites",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -78,7 +85,7 @@
     {
       "name": "pin_deploy",
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false
@@ -87,6 +94,7 @@
     {
       "name": "plan_deploy",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -104,6 +112,7 @@
     {
       "name": "read_page",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true
@@ -123,7 +132,7 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false
       }
     },
@@ -132,14 +141,14 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false
       }
     },
     {
       "name": "set_branding",
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false
@@ -148,7 +157,7 @@
     {
       "name": "share_site",
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": true,
         "readOnlyHint": false
@@ -157,6 +166,7 @@
     {
       "name": "site_status",
       "annotations": {
+        "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true

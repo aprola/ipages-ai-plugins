@@ -27,7 +27,7 @@ OAuth sign-in to iPages through aprola (browser flow, user consents once). Acts 
 
 ## Tools
 
-20 tools, verified against the live server's `tools/list` on 2026-12-24 (names and annotations are in [tools.json](tools.json)). Annotations: RO read-only; D destructive; I idempotent; OW open world (reaches outside iPages). Source: `ipages_go/pkg/ipmcp/tools.go`.
+20 tools. Names and annotations are in [tools.json](tools.json), generated from the code (`IPMCP_DUMP=<file> go test ./pkg/ipmcp -run TestDumpTools`), never by hand; every tool sets readOnlyHint, destructiveHint and openWorldHint explicitly. Annotations: RO read-only; D destructive; I idempotent; OW open world (reaches outside iPages). Source: `ipages_go/pkg/ipmcp/tools.go`.
 
 | Tool | Annotations | What it does |
 |---|---|---|
@@ -41,15 +41,15 @@ OAuth sign-in to iPages through aprola (browser flow, user consents once). Acts 
 | `analyze_site` | RO | Facts before a deploy: secrets, biggest files, duplicates, junk, source maps, broken links, missing home page; plus a checklist. |
 | `plan_deploy` | RO | Dry run of a deploy: files added, changed, removed, bytes, live or preview, quota. Changes nothing. |
 | `list_mounts` | RO | Sites served under paths of a shell site. |
-| `deploy` | D | Upload files as a new deploy. Preview by default; `prod=true` replaces the live site. At most 10 MB inline. |
-| `rollback` | D, I | Make an earlier deploy live at once. |
+| `deploy` | D, OW | Upload files as a new deploy. Preview by default; `prod=true` replaces the live site. At most 10 MB inline. |
+| `rollback` | D, I, OW | Make an earlier deploy live at once. |
 | `prune_deploys` | D, I | Remove every deploy except the live one, the pinned ones and the newest N. Owner only; not restorable. |
-| `set_access` | D, I | Set a site public, signed_in or private. |
+| `set_access` | D, I, OW | Set a site public, signed_in or private. |
 | `unshare_site` | D, I | Remove people or a domain from a site. |
 | `remove_mount` | D, I | Stop serving a site under a path of a shell. |
-| `pin_deploy` | I | Keep a deploy past the keep-the-last-N limit, or let it age out. |
-| `share_site` | I, OW | Share with emails or an @domain as viewer, deployer, developer or owner; notifies by mail. |
-| `set_branding` | I | Change the sign-in page look; send only what changes. Developer role or above. |
+| `pin_deploy` | D, I | Keep a deploy past the keep-the-last-N limit, or let it age out. |
+| `share_site` | D, I, OW | Share with emails or an @domain as viewer, deployer, developer or owner; notifies by mail. |
+| `set_branding` | D, I | Change the sign-in page look; send only what changes. Developer role or above. |
 | `add_mount` | I | Serve a site under a path of a shell site. |
 
 ## Test account notes (reviewer)

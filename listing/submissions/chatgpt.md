@@ -1,6 +1,6 @@
 # Submission: ChatGPT apps directory
 
-Do not submit from here: the owner submits through OpenAI's apps submission form after the organization is verified in the OpenAI dashboard. Subtitle (30 chars): *Publish and share web pages*. Category: Developer tools / Productivity. Longer copy: [../../chatgpt/README.md](../../chatgpt/README.md).
+Do not submit from here: the owner submits through OpenAI's apps submission form after the organization is verified in the OpenAI dashboard. Subtitle (30 chars): *Publish and share web pages*. Category: Developer Tools. Longer copy: [../../chatgpt/README.md](../../chatgpt/README.md).
 
 ## Fields
 
@@ -10,7 +10,7 @@ Do not submit from here: the owner submits through OpenAI's apps submission form
 - **Server URL:** `https://api.ipages.ai/mcp` (streamable HTTP, OAuth 2.1 discovery at `https://api.ipages.ai/.well-known/oauth-protected-resource`)
 - **Website / docs:** https://ipages.ai , https://ipages.ai/docs/mcp
 - **Repo:** https://github.com/aprola/ipages-ai-plugins (MIT)
-- **Logo:** `assets/logo-512.png` (512 px PNG), `assets/logo-256.png`, `assets/logo.svg`; colour `#ff7940`, transparent background
+- **Logo:** `assets/logo-512.png` (512 px PNG), `assets/logo-256.png`, `assets/logo.svg`; colour `#FF7940`, transparent background
 - **Privacy:** https://ipages.ai/legal/privacy
 - **Terms:** https://ipages.ai/legal/terms
 - **Support:** support@ipages.ai
@@ -25,5 +25,5 @@ The owner creates a reviewer account (`reviewer@ipages.ai` or similar) with a si
 
 1. Verify the organization in the OpenAI dashboard.
 2. Test the connector end to end in ChatGPT developer mode (see chatgpt/README.md).
-3. In the form, give the annotation rationale: 10 tools are read-only; deploy, rollback, prune_deploys, set_access, unshare_site and remove_mount are marked destructive; share_site is open-world (it sends mail).
+3. Annotations are read from the server and imported (the current guidelines do not ask for justifications). Check the imported values against `../tools.json`: 10 tools are read-only; the other 10 are destructive except `add_mount`; `deploy`, `rollback`, `set_access` and `share_site` are open-world. If one is wrong, fix it on the server, deploy, rescan, then submit.
 4. Paste the fields above and the reviewer credentials; submit (owner only).

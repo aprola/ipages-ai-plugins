@@ -26,6 +26,15 @@ jobs:
           jq 'del(.mcpServers[].extensions)' chatgpt-plugin/mcp.json > "$RUNNER_TEMP/mcp.base.json"
           npx --yes ajv-cli@5 validate --spec=draft2020 --strict=false -s "$RUNNER_TEMP/mcp.schema.json" -d "$RUNNER_TEMP/mcp.base.json"
           jq -e '.mcpServers | length == 1 and all(.[]; .url | startswith("https://")) and all(.[]; .extensions["com.openai"].auth | .type == "oauth" and (.authorizationUrl, .tokenUrl, .registrationUrl | startswith("https://")) and .client.mode == "dcr")' chatgpt-plugin/mcp.json
+      - name: ChatGPT review fields (5 positive and 3 negative cases, release notes, support URL)
+        run: |
+          jq -e '.extensions["com.openai"] as $o
+            | ($o.review.test_cases.positive | length == 5 and all(.[]; (.description, .prompt, .expected_behavior | type == "string" and length > 0) and (.tools_triggered | type == "array" and length > 0)))
+            and ($o.review.test_cases.negative | length == 3 and all(.[]; (.description, .prompt | type == "string" and length > 0)))
+            and ($o.publication.release_notes | type == "string" and length > 0)
+            and ($o.interface.supportURL | startswith("https://"))
+            and ($o.interface.brandColor | test("^#[0-9A-Fa-f]{6}$"))
+            and ($o.review | has("demo_recording_url") | not or ($o.review.demo_recording_url | startswith("https://")))' chatgpt-plugin/plugin.json
       - name: Build both zips
         run: |
           scripts/build-plugins.sh
@@ -33,6 +42,8 @@ jobs:
           for f in $(unzip -p dist/ipages-chatgpt-plugin.zip plugin.json | jq -r '.extensions["com.openai"].interface | .composerIcon, .logo'); do unzip -l dist/ipages-chatgpt-plugin.zip "${f#./}" | grep -q "${f#./}" || { echo "missing $f"; exit 1; }; done
           unzip -l dist/ipages-chatgpt-plugin.zip skills/ipages/SKILL.md mcp.json | grep -c . >/dev/null
           unzip -l dist/ipages-claude-plugin.zip .claude-plugin/plugin.json >/dev/null
+          unzip -l dist/ipages-chatgpt-plugin.zip LICENSE >/dev/null
+          unzip -l dist/ipages-claude-plugin.zip LICENSE >/dev/null
       - name: server.json (MCP Registry validator)
         run: |
           V=v1.8.42

@@ -7,7 +7,7 @@
       "name": "ipages",
       "source": "./",
       "description": "Publish static sites to iPages, share them with people and groups, and keep them private by default.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "deployment",
       "homepage": "https://ipages.ai"
     }
