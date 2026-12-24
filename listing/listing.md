@@ -12,14 +12,14 @@ Single source for every directory submission. Items marked **CONFIRM** need the 
 | Categories | Developer tools, Hosting / Deployment, Productivity |
 | Website | https://ipages.ai |
 | Server URL | https://api.ipages.ai/mcp (streamable HTTP) |
-| Local server | `ipages mcp` (stdio), install: `curl -fsSL https://ipages.ai/install.sh | sh` |
-| Repo | https://github.com/ipages/ai-plugins (not created yet) |
+| Local server | `ipages mcp` (stdio), install: `curl -fsSL https://ipages.ai/install.sh \| sh` |
+| Repo | https://github.com/aprola/ipages-ai-plugins |
 | License | MIT |
 | Logo | `assets/logo.svg`, `assets/logo-512.png`, `assets/logo-256.png` (colour `#ff7940`, transparent background) |
 | Privacy | https://ipages.ai/legal/privacy |
 | Terms | https://ipages.ai/legal/terms |
-| Support | support@ipages.ai (**CONFIRM**, placeholder) |
-| Docs | https://ipages.ai/docs/mcp |
+| Support | support@ipages.ai |
+| Docs | https://ipages.ai/docs/mcp (also [Quickstart](https://ipages.ai/docs/quickstart), [CLI](https://ipages.ai/docs/cli-reference)) |
 
 ## Authentication
 
@@ -27,29 +27,35 @@ OAuth sign-in to ipages through aprola (browser flow, user consents once). Acts 
 
 ## Tools
 
-Read = read-only hint; Write = changes state; Destructive = marked destructive (asks for care). Source: `ipmcp/tools.go`.
+20 tools, verified against the live server's `tools/list` on 2026-12-24 (names and annotations are in [tools.json](tools.json)). Annotations: RO read-only; D destructive; I idempotent; OW open world (reaches outside ipages). Source: `ipages_go/pkg/ipmcp/tools.go`.
 
-| Tool | Label | What it does |
+| Tool | Annotations | What it does |
 |---|---|---|
-| `list_sites` | Read | Sites the caller can see, with address, live deploy and access. |
-| `site_status` | Read | One site: address, live deploy, access, whether it is served. |
-| `list_deploys` | Read | A site's deploys, newest first. |
-| `get_access` | Read | Who can open a site and who it is shared with. |
-| `plan_deploy` | Read | Dry run of a deploy; changes nothing. |
-| `list_mounts` | Read | Sites served under paths of a shell site. |
-| `deploy` | Write, destructive (prod) | Upload files as a preview; `prod=true` replaces the live site. |
-| `rollback` | Write, destructive | Make an earlier deploy live. |
-| `set_access` | Write, destructive | Set a site public, signed_in or private. |
-| `share_site` | Write | Share with emails or an @domain as viewer, deployer or owner; notifies by mail. |
-| `unshare_site` | Write, destructive | Remove people or a domain. |
-| `add_mount` | Write | Serve a site under a path of a shell site. |
-| `remove_mount` | Write, destructive | Stop serving a site under a path. |
-| `read_page` | Read | **CONFIRM:** named in the skill, but not in `tools.go` at the time of writing. Add it to the server before submitting, or remove it from `skills/ipages/SKILL.md` and this table. |
+| `list_sites` | RO | Sites the caller can see: name, address, live deploy, who can open each. |
+| `site_status` | RO | One site: address, live deploy, who can open it, whether it is served. |
+| `list_deploys` | RO | A site's deploys, newest first; the live one and pinned ones marked. |
+| `get_access` | RO | Who can open a site and who it is shared with, with roles. |
+| `get_branding` | RO | How a site looks on its sign-in page: name, colour, icon or logo, layout, pictures, message. |
+| `read_page` | RO | Read a page or file of the live deploy, public or private, as the caller (text, html or raw). Files over 2 MB refused. |
+| `list_files` | RO | Files of the live deploy with sizes, optionally under a prefix. |
+| `analyze_site` | RO | Facts before a deploy: secrets, biggest files, duplicates, junk, source maps, broken links, missing home page; plus a checklist. |
+| `plan_deploy` | RO | Dry run of a deploy: files added, changed, removed, bytes, live or preview, quota. Changes nothing. |
+| `list_mounts` | RO | Sites served under paths of a shell site. |
+| `deploy` | D | Upload files as a new deploy. Preview by default; `prod=true` replaces the live site. At most 10 MB inline. |
+| `rollback` | D, I | Make an earlier deploy live at once. |
+| `prune_deploys` | D, I | Remove every deploy except the live one, the pinned ones and the newest N. Owner only; not restorable. |
+| `set_access` | D, I | Set a site public, signed_in or private. |
+| `unshare_site` | D, I | Remove people or a domain from a site. |
+| `remove_mount` | D, I | Stop serving a site under a path of a shell. |
+| `pin_deploy` | I | Keep a deploy past the keep-the-last-N limit, or let it age out. |
+| `share_site` | I, OW | Share with emails or an @domain as viewer, deployer, developer or owner; notifies by mail. |
+| `set_branding` | I | Change the sign-in page look; send only what changes. Developer role or above. |
+| `add_mount` | I | Serve a site under a path of a shell site. |
 
 ## Test account notes (reviewer)
 
 - **CONFIRM:** create a dedicated reviewer account, e.g. `reviewer@ipages.ai`, with a ready sign-in path (no 2FA the reviewer cannot pass) and a seeded site such as `review-demo` shared with a second reviewer address.
-- Suggested reviewer script: `list_sites`, `plan_deploy` then `deploy` (preview, `create=true`) of a one-file site, `share_site` with the second address, `get_access`, `rollback`.
+- Suggested reviewer script: `list_sites`, `analyze_site`, `plan_deploy` then `deploy` (preview, `create=true`) of a one-file site, `share_site` with the second address, `get_access`, `get_branding`, `list_deploys`, `pin_deploy`.
 - Deploys default to previews, so reviewing cannot change a live site. Reset the account after review.
 - Put the credentials in each directory's private reviewer field only, never in this repo.
 
@@ -57,7 +63,7 @@ Read = read-only hint; Write = changes state; Destructive = marked destructive (
 
 ### Anthropic connectors directory
 - [ ] Server reachable publicly over HTTPS, OAuth works from claude.ai with a fresh account
-- [ ] Tool annotations (readOnlyHint, destructiveHint) set on every tool (done in server)
+- [ ] Tool annotations (readOnlyHint, destructiveHint) set on every tool (done in server; see tools.json)
 - [ ] Name, descriptions, logo, privacy, terms, support filled from above
 - [ ] Reviewer account and test script supplied (**CONFIRM**)
 - [ ] Callback URLs for claude.ai and Claude Code allowed in the OAuth client

@@ -2,14 +2,14 @@
 
 Official ipages integrations for AI tools. [ipages](https://ipages.ai) hosts static websites: private by default, shared with people and groups. Your AI tool can publish a site, show you the preview, share it, and check who can open it.
 
-Hosted MCP server: `https://api.ipages.ai/mcp` (OAuth sign-in to ipages). The ipages CLI also runs it locally with `ipages mcp`.
+Hosted MCP server: `https://api.ipages.ai/mcp` (OAuth sign-in to ipages). The ipages CLI also runs it locally with `ipages mcp`. 20 tools: publish, preview, share, branding, versions and rollback. Docs: [Quickstart](https://ipages.ai/docs/quickstart), [MCP](https://ipages.ai/docs/mcp), [CLI reference](https://ipages.ai/docs/cli-reference).
 
 | Tool | Setup |
 |---|---|
-| Claude Code | `/plugin marketplace add ipages/ai-plugins` then `/plugin install ipages` (MCP server, `ipages` skill, `/ipages:publish`, `/ipages:share`) |
+| Claude Code | `/plugin marketplace add aprola/ipages-ai-plugins` then `/plugin install ipages@ipages` (MCP server, `ipages` skill, `/ipages:publish`, `/ipages:share`) |
 | Claude (claude.ai) | Settings, Connectors, Add custom connector, URL above |
-| Cursor | [cursor/](cursor/) |
-| VS Code | [vscode/](vscode/) |
+| Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ipages&config=eyJ1cmwiOiJodHRwczovL2FwaS5pcGFnZXMuYWkvbWNwIn0%3D) (one click), or [cursor/](cursor/) |
+| VS Code | [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22ipages%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ipages.ai%2Fmcp%22%7D) (one click), or [vscode/](vscode/) |
 | ChatGPT | [chatgpt/](chatgpt/) |
 | MCP Registry | `server.json`, name `ai.ipages/ipages` |
 
@@ -17,15 +17,11 @@ Directory submission copy and checklists: [listing/listing.md](listing/listing.m
 
 ## Layout
 
-`.claude-plugin/` (plugin.json, marketplace.json), `.mcp.json`, `skills/ipages/SKILL.md`, `commands/`, `server.json`, `cursor/`, `vscode/`, `chatgpt/`, `listing/`, `assets/`.
+`.claude-plugin/` (plugin.json, marketplace.json), `.mcp.json`, `skills/ipages/SKILL.md`, `commands/`, `server.json`, `cursor/`, `vscode/`, `chatgpt/`, `listing/` (copy, `tools.json`, `submissions/`), `assets/`, `.github/` (CI).
 
 ## Publishing to the MCP Registry (maintainers)
 
-The name `ai.ipages/...` needs proof that we own `ipages.ai`:
-
-1. `openssl genpkey -algorithm Ed25519 -out key.pem` (OpenSSL 3; macOS system LibreSSL will not do).
-2. Publish the public key either as a TXT record on `ipages.ai` (`v=MCPv1; k=ed25519; p=<base64 pubkey>`) or at `https://ipages.ai/.well-known/mcp-registry-auth` (200, no redirect, no WAF block).
-3. `mcp-publisher login dns --domain ipages.ai --private-key <hex>` (or `login http`), `mcp-publisher validate`, `mcp-publisher publish`.
+Tag `v*` (it must match `version` in `server.json`); the `release` workflow waits for a reviewer to approve the `release` environment, then logs in with DNS auth (the TXT record on `ipages.ai` holds the public key; the private key is a secret of that environment only) and runs `mcp-publisher publish`. Check: https://registry.modelcontextprotocol.io/v0/servers?search=ipages
 
 ## License
 

@@ -1,0 +1,38 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest   # GitHub-hosted only: this repo is public
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON parses
+        run: for f in $(git ls-files '*.json'); do jq empty "$f" || exit 1; done
+      - name: plugin.json and marketplace.json match their schemas
+        run: |
+          npx --yes ajv-cli@5 validate --strict=false -s schemas/claude-code-plugin-manifest.json -d .claude-plugin/plugin.json
+          npx --yes ajv-cli@5 validate --strict=false -s schemas/claude-code-marketplace.json -d .claude-plugin/marketplace.json
+      - name: server.json (MCP Registry validator)
+        run: |
+          V=v1.8.42
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/$V/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher validate
+      - name: Versions agree
+        run: |
+          a=$(jq -r .version server.json); b=$(jq -r .version .claude-plugin/plugin.json); c=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          [ "$a" = "$b" ] && [ "$a" = "$c" ] || { echo "versions differ: server.json $a, plugin.json $b, marketplace.json $c"; exit 1; }
+      - uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml --no-progress '**/*.md'
+          fail: true

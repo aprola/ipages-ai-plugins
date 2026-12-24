@@ -1,0 +1,28 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release   # required reviewer; holds PRIVATE_KEY_HEX
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches server.json
+        run: |
+          v=$(jq -r .version server.json)
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$v" ]; then echo "tag ${GITHUB_REF_NAME} is not v$v"; exit 1; fi
+      - name: Install mcp-publisher
+        run: curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Validate, log in with DNS auth, publish
+        env:
+          PRIVATE_KEY_HEX: ${{ secrets.PRIVATE_KEY_HEX }}
+        run: |
+          ./mcp-publisher validate
+          (umask 077; printf '%s' "$PRIVATE_KEY_HEX" > "$RUNNER_TEMP/key.hex")
+          ./mcp-publisher login dns --domain ipages.ai --private-key-file "$RUNNER_TEMP/key.hex"
+          rm -f "$RUNNER_TEMP/key.hex"
+          ./mcp-publisher publish

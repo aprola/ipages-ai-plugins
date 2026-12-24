@@ -22,6 +22,6 @@ Availability depends on your ChatGPT plan; developer mode is beta. Deploys throu
   - "Roll `launch-page` back to the previous deploy."
 - **Category:** Developer tools / Productivity
 - **Auth:** OAuth 2.1 with ipages sign-in (via aprola). Tools and annotations: see [../listing/listing.md](../listing/listing.md).
-- **Privacy / Terms / Support:** https://ipages.ai/legal/privacy, https://ipages.ai/legal/terms, support@ipages.ai (to confirm)
+- **Privacy / Terms / Support:** https://ipages.ai/legal/privacy, https://ipages.ai/legal/terms, support@ipages.ai
 
 The exact field names and limits in the OpenAI submission form change; check them at submission time.
