@@ -1,4 +1,4 @@
-# ipages directory listing
+# iPages directory listing
 
 Single source for every directory submission. Items marked **CONFIRM** need the owner.
 
@@ -6,9 +6,9 @@ Single source for every directory submission. Items marked **CONFIRM** need the 
 
 | Field | Value |
 |---|---|
-| Name | ipages |
+| Name | iPages |
 | One-line | Publish static sites from your AI tool, private by default, shared with people and groups. |
-| Long | ipages hosts static websites that are private by default. Your AI tool can deploy a folder as a preview, show what a deploy would change, go live when you say so, share the site with named people, a whole email domain or groups, check who can open it, and roll back. Nothing is public until you decide. |
+| Long | iPages hosts static websites that are private by default. Your AI tool can deploy a folder as a preview, show what a deploy would change, go live when you say so, share the site with named people, a whole email domain or groups, check who can open it, and roll back. Nothing is public until you decide. |
 | Categories | Developer tools, Hosting / Deployment, Productivity |
 | Website | https://ipages.ai |
 | Server URL | https://api.ipages.ai/mcp (streamable HTTP) |
@@ -23,11 +23,11 @@ Single source for every directory submission. Items marked **CONFIRM** need the 
 
 ## Authentication
 
-OAuth sign-in to ipages through aprola (browser flow, user consents once). Acts as the signed-in user in their personal space. Local `ipages mcp` uses `ipages login`, or a per-site key (`IPAGES_TOKEN`) that can only deploy and roll back one site.
+OAuth sign-in to iPages through aprola (browser flow, user consents once). Acts as the signed-in user in their personal space. Local `ipages mcp` uses `ipages login`, or a per-site key (`IPAGES_TOKEN`) that can only deploy and roll back one site.
 
 ## Tools
 
-20 tools, verified against the live server's `tools/list` on 2026-12-24 (names and annotations are in [tools.json](tools.json)). Annotations: RO read-only; D destructive; I idempotent; OW open world (reaches outside ipages). Source: `ipages_go/pkg/ipmcp/tools.go`.
+20 tools, verified against the live server's `tools/list` on 2026-12-24 (names and annotations are in [tools.json](tools.json)). Annotations: RO read-only; D destructive; I idempotent; OW open world (reaches outside iPages). Source: `ipages_go/pkg/ipmcp/tools.go`.
 
 | Tool | Annotations | What it does |
 |---|---|---|

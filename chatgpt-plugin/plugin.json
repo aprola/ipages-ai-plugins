@@ -2,8 +2,8 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ipages",
   "version": "0.1.1",
-  "description": "Publish static sites to ipages, share them with people and groups, and keep them private by default.",
-  "author": { "name": "ipages", "email": "support@ipages.ai", "url": "https://ipages.ai" },
+  "description": "Publish static sites to iPages, share them with people and groups, and keep them private by default.",
+  "author": { "name": "iPages", "email": "support@ipages.ai", "url": "https://ipages.ai" },
   "homepage": "https://ipages.ai",
   "repository": "https://github.com/aprola/ipages-ai-plugins",
   "license": "MIT",
@@ -11,10 +11,10 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "ipages",
+        "displayName": "iPages",
         "shortDescription": "Publish and share web pages",
-        "longDescription": "ipages hosts static websites that are private by default. ChatGPT can deploy a folder of files as a preview, show what a deploy would change, make it live when you say so, share it with named people or whole domains, check who can open it, and roll back. Nothing is public until you decide.",
-        "developerName": "ipages",
+        "longDescription": "iPages hosts static websites that are private by default. ChatGPT can deploy a folder of files as a preview, show what a deploy would change, make it live when you say so, share it with named people or whole domains, check who can open it, and roll back. Nothing is public until you decide.",
+        "developerName": "iPages",
         "category": "Developer tools",
         "capabilities": ["Read", "Write"],
         "defaultPrompt": [

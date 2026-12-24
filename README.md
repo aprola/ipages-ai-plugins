@@ -1,8 +1,8 @@
-# ipages AI plugins
+# iPages AI plugins
 
-Official ipages integrations for AI tools. [ipages](https://ipages.ai) hosts static websites: private by default, shared with people and groups. Your AI tool can publish a site, show you the preview, share it, and check who can open it.
+Official iPages integrations for AI tools. [iPages](https://ipages.ai) hosts static websites: private by default, shared with people and groups. Your AI tool can publish a site, show you the preview, share it, and check who can open it.
 
-Hosted MCP server: `https://api.ipages.ai/mcp` (OAuth sign-in to ipages). The ipages CLI also runs it locally with `ipages mcp`. 20 tools: publish, preview, share, branding, versions and rollback. Docs: [Quickstart](https://ipages.ai/docs/quickstart), [MCP](https://ipages.ai/docs/mcp), [CLI reference](https://ipages.ai/docs/cli-reference).
+Hosted MCP server: `https://api.ipages.ai/mcp` (OAuth sign-in to iPages). The iPages CLI also runs it locally with `ipages mcp`. 20 tools: publish, preview, share, branding, versions and rollback. Docs: [Quickstart](https://ipages.ai/docs/quickstart), [MCP](https://ipages.ai/docs/mcp), [CLI reference](https://ipages.ai/docs/cli-reference).
 
 | Tool | Setup |
 |---|---|

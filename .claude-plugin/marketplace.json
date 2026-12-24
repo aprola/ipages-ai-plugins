@@ -1,12 +1,12 @@
 {
   "name": "ipages",
-  "owner": { "name": "ipages", "email": "support@ipages.ai" },
-  "metadata": { "description": "Official ipages integrations for AI tools." },
+  "owner": { "name": "iPages", "email": "support@ipages.ai" },
+  "metadata": { "description": "Official iPages integrations for AI tools." },
   "plugins": [
     {
       "name": "ipages",
       "source": "./",
-      "description": "Publish static sites to ipages, share them with people and groups, and keep them private by default.",
+      "description": "Publish static sites to iPages, share them with people and groups, and keep them private by default.",
       "version": "0.1.1",
       "category": "deployment",
       "homepage": "https://ipages.ai"

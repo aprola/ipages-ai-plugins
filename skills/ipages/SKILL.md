@@ -1,17 +1,17 @@
 ---
 name: ipages
-description: Publish and share static websites with ipages. Use when the user wants to put a site, prototype, report or docs online, get a preview link, share a page with specific people or groups, brand its sign-in page, roll back a deploy, or keep documents private but reachable by a team.
+description: Publish and share static websites with iPages. Use when the user wants to put a site, prototype, report or docs online, get a preview link, share a page with specific people or groups, brand its sign-in page, roll back a deploy, or keep documents private but reachable by a team.
 ---
 
-# ipages
+# iPages
 
-ipages hosts static sites. Every site is private by default: only its owner can open it until you share it. The ipages MCP server (`https://api.ipages.ai/mcp`) is bundled with this plugin; the user signs in once through their browser. Docs: [Quickstart](https://ipages.ai/docs/quickstart), [MCP](https://ipages.ai/docs/mcp), [CLI](https://ipages.ai/docs/cli-reference).
+iPages hosts static sites. Every site is private by default: only its owner can open it until you share it. The iPages MCP server (`https://api.ipages.ai/mcp`) is bundled with this plugin; the user signs in once through their browser. Docs: [Quickstart](https://ipages.ai/docs/quickstart), [MCP](https://ipages.ai/docs/mcp), [CLI](https://ipages.ai/docs/cli-reference).
 
 ## When to use it
 
 - "Put this online", "give me a link", "publish this", "send a preview to my team".
 - Private docs, design reviews, reports or prototypes that only some people should see.
-- Not for servers, databases or anything that needs a backend: ipages serves static files only.
+- Not for servers, databases or anything that needs a backend: iPages serves static files only.
 
 ## Tools (20)
 
@@ -25,7 +25,7 @@ ipages hosts static sites. Every site is private by default: only its owner can 
 2. **Analyze.** Before a first deploy or a big change run `analyze_site` (CLI: `ipages analyze <folder> --site <name>`). It reports facts, never blocks: secrets that would go out, the biggest files, duplicates, junk, source maps, broken links, a missing home page or 404. Fix the `warn` items that carry a `fix`; ask before anything else; go through its checklist with the user.
 3. **Pick a name.** 4 to 40 lowercase letters, digits and dashes; it becomes `<name>.ipages.io`. Tell the user the name before using it. Use `list_sites` to avoid reusing a site by accident.
 4. **Plan, then deploy.** Call `plan_deploy` to see what would change, then `deploy` with `create=true` for a new site. A deploy is a **preview** with its own address and does not touch the live site. Use `prod=true` only when the user asks for the live site.
-5. **Share.** The site starts private. Ask who should see it, then `share_site` with emails or an `@domain` (viewer only). Roles: `viewer` (default), `deployer` (also deploys and rolls back), `developer` (also domains, deploy keys, site setup, branding), `owner` (full control, including sharing). Ask before giving a role above viewer. Someone new to ipages must accept first: their result says `pending`.
+5. **Share.** The site starts private. Ask who should see it, then `share_site` with emails or an `@domain` (viewer only). Roles: `viewer` (default), `deployer` (also deploys and rolls back), `developer` (also domains, deploy keys, site setup, branding), `owner` (full control, including sharing). Ask before giving a role above viewer. Someone new to iPages must accept first: their result says `pending`.
 6. **Check access.** Call `get_access` and tell the user in one line who can open the site.
 7. **Give the link** the deploy returned.
 

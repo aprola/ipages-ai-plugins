@@ -4,9 +4,9 @@ Public: glama.ai lists GitHub MCP servers. The repo has a root `glama.json` that
 
 ## Fields
 
-- **Name:** ipages
+- **Name:** iPages
 - **One-line:** Publish static sites from your AI tool, private by default, shared with people and groups.
-- **Description:** ipages hosts static websites that are private by default. Your AI tool can analyze a folder, deploy it as a preview, show what a deploy would change, go live when you say so, share the site with named people, an email domain or groups, brand its sign-in page, pin and roll back versions, and check who can open it. Nothing is public until you decide.
+- **Description:** iPages hosts static websites that are private by default. Your AI tool can analyze a folder, deploy it as a preview, show what a deploy would change, go live when you say so, share the site with named people, an email domain or groups, brand its sign-in page, pin and roll back versions, and check who can open it. Nothing is public until you decide.
 - **Server URL:** `https://api.ipages.ai/mcp` (streamable HTTP, OAuth 2.1 discovery at `https://api.ipages.ai/.well-known/oauth-protected-resource`)
 - **Website / docs:** https://ipages.ai , https://ipages.ai/docs/mcp
 - **Repo:** https://github.com/aprola/ipages-ai-plugins (MIT)

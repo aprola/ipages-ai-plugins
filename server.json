@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.ipages/ipages",
-  "title": "ipages",
+  "title": "iPages",
   "description": "Publish static sites, keep them private by default, and share them with people and groups.",
   "version": "0.1.1",
   "websiteUrl": "https://ipages.ai",
