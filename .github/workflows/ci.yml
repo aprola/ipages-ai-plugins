@@ -29,7 +29,7 @@ jobs:
       - name: ChatGPT review fields (5 positive and 3 negative cases, release notes, support URL)
         run: |
           jq -e '.extensions["com.openai"] as $o
-            | ($o.review.test_cases.positive | length == 5 and all(.[]; (.description, .prompt, .expected_behavior | type == "string" and length > 0) and (.tools_triggered | type == "array" and length > 0)))
+            | ($o.review.test_cases.positive | length == 5 and all(.[]; (.description, .prompt, .expected_behavior | type == "string" and length > 0) and (.tools_triggered | type == "string" and length > 0)))
             and ($o.review.test_cases.negative | length == 3 and all(.[]; (.description, .prompt | type == "string" and length > 0)))
             and ($o.publication.release_notes | type == "string" and length > 0)
             and ($o.interface.supportURL | startswith("https://"))
